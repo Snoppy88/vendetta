@@ -1,8 +1,6 @@
-/* kurt2467*/
-
 struct Native_s
-{	
-	Native_s*	LastNativesTable;
+{
+	Native_s* LastNativesTable;
 	unsigned int 	NativeFunctions[7];
 	unsigned int 	NativeCount;
 	unsigned int 	NativeHashes[7];
@@ -12,19 +10,20 @@ struct NativeArg_s
 {
 	int* ReturnValue;
 	unsigned int ArgCount;
-	int* ArgValues;
+	ScriptArg* ArgValues;
 	unsigned int ReadCount;
 };
 
 extern Native_s** g_Natives;
 static NativeArg_s* NativeArg = (NativeArg_s*)0x10060000; //Open space addr
 
+
 void ResetArgs()
 {
 	NativeArg->ArgCount = 0;
 	NativeArg->ReadCount = 0;
-	NativeArg->ArgValues = (int*)0x10050000;
-	NativeArg->ReturnValue = NativeArg->ArgValues;
+	NativeArg->ArgValues = (ScriptArg*)0x10050000;
+	NativeArg->ReturnValue = (int*)NativeArg->ArgValues;
 }
 template<typename T>
 void PushArg(T Value)

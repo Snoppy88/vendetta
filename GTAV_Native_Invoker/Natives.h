@@ -3,9 +3,77 @@
 #pragma once
 
 // Generated 07 May 2015
-
 #include "types.h"
 #include "nativeCaller.h"
+
+
+typedef const char* LPCSTR;
+opd_s snprintf_t = { 0x14FDCEC, TOC };
+int(*_snprintf)(char* s, size_t n, const char* format, ...) = (int(*)(char*, size_t, const char*, ...)) & snprintf_t;
+//Random Natives No namespace needed
+opd_s PRINT_TEXT_TYPE_t = { 0x3C8210, TOC };
+int(*__PRINT_TEXT_TYPE)(const char* p1) = (int(*)(const char*)) & PRINT_TEXT_TYPE_t;
+opd_s _add_text_component_string = { 0x3C85D0, TOC };
+void(*__PRINT_TEXT_TEXT)(const char* text) = (void(*)(const char*)) & _add_text_component_string;
+opd_s PRINT_TEXT_TIME_t = { 0x3C8230, TOC };
+int(*__PRINT_TEXT_TIME)(int p1) = (int(*)(int)) & PRINT_TEXT_TIME_t;
+unsigned char CREATE_AMBIENT_PICKUP_FIX_BYTES[] = { 0x48, 0x00, 0x01, 0x38 };
+unsigned char NOP[] = { 0x60, 0x00, 0x00, 0x00 };
+unsigned char bytes[] = { 0x4B, 0xB3, 0x3C, 0x79 };
+unsigned char bytes2[] = { 0x4B, 0xA7, 0xDF, 0x3D };
+unsigned int
+CREATE_AMBIENT_PICKUP_FIX = 0x3FA510,
+NETWORK_PLAYER_IS_BADSPORT = 0x3F1D04,
+
+WEAPON_EDITOR_POINTER = 0x21474F0,
+//HANDLING_POINTER = 0x208D1B8,
+
+GET_ENTITY_MODEL = 0x1C24D90,
+GET_ENTITY_MODEL_RPC = 0x3AC274,
+GET_ENTITY_MODEL_DISABLE = 0x1571DC0,
+
+IS_PLAYER_ONLINE = 0x1C2BB80,
+IS_PLAYER_ONLINE_RETURN = 0x2242320,
+IS_PLAYER_ONLINE_RPC = 0x3E3A20,
+
+Superman = 0x1E459E4,
+GaragePointer = 0x1E70390,
+SuperPunch = 0x1CFB0A0,
+OffTheRadarPointer = 0x1E70394,
+OffTheRadarGap = 0x22284,
+BullsharkGap = 0x24C18,
+
+GET_INDEX_OF_CURRENT_LEVEL = 0x1C271E0,
+GET_INDEX_OF_CURRENT_LEVEL_RPC = 0x3D7B04,
+_PLAYER_ID = 0x1C2BB30,
+_PLAYER_ID_RPC = 0x424290,
+//SET_ENTITY_CAN_BE_DAMAGED = 0x1C25008,
+SET_ENTITY_CAN_BE_DAMAGED_RPC = 0x3B2888,
+
+
+//PLAYER_ID = 0x1C2BB20,
+PLAYER_ID_RPC = 0x4241D4,
+DISABLE_CONTROL_ACTION = 0x1C2A3D0,
+DISABLE_CONTROL_ACTION_DISABLE = 0x1591038,
+DISABLE_CONTROL_ACTION_RPC = 0x400D04,
+
+SET_CURRENT_PED_WEAPON = 0x1C2E9F8,
+SET_CURRENT_PED_WEAPON_RPC = 0x4670AC,
+SET_CURRENT_PED_WEAPON_DISABLE = 0x15B5BF0,
+
+GET_HASH_KEY = 0x1C26E48,
+GET_HASH_KEY_RPC = 0x110C78,
+
+GLOBALPTR = 0x1E70370,
+ADD_GET_PED_LAST_WEAPON_IMPACT_COORD = 0x468F40,
+IS_DLC_PRESENT = 0x1C27768,
+RockstarDev = 0x3E30D8,
+PlayerNameLocal = 0x41143344,
+PlayerNameActual = 0x0200255C,
+GET_MODEL_DIMENSIONS_FUNC = 0x9D9830,
+PlayerClanName = 0x222D93E,
+PlayerClanTag = 0x222D957,
+TunablePointer = 0x1E70374;
 
 namespace PLAYER
 {
@@ -4168,7 +4236,7 @@ namespace NETWORK
 	static Any NETWORK_IS_PLAYER_A_PARTICIPANT(Any p0) { return invoke<Any>(0xB08B6992, p0); } // 0xB08B6992
 	static Any NET_BUT() { return invoke<Any>(0x6970BA94); } // 0x6970BA94
 	static Any NETWORK_GET_HOST_OF_THIS_SCRIPT() { return invoke<Any>(0x89EA7B54); } // 0x89EA7B54
-	static Any NETWORK_GET_HOST_OF_SCRIPT(Any p0, Any p1, Any p2) { return invoke<Any>(0x9C95D0BB, p0, p1, p2); } // 0x9C95D0BB
+	static int NETWORK_GET_HOST_OF_SCRIPT(char* scriptName, int instanceId, int positionHash) { return invoke<Any>(0x9C95D0BB, scriptName, instanceId, positionHash); } // 0x9C95D0BB
 	static void NETWORK_SET_MISSION_FINISHED() { invoke<Void>(0x3083FAD7); } // 0x3083FAD7
 	static Any NETWORK_IS_SCRIPT_ACTIVE(Any p0, Any p1, Any p2, Any p3) { return invoke<Any>(0x4A65250C, p0, p1, p2, p3); } // 0x4A65250C
 	static Any _0x8F7D9F46(Any p0, Any p1, Any p2) { return invoke<Any>(0x8F7D9F46, p0, p1, p2); } // 0x8F7D9F46
@@ -4210,7 +4278,7 @@ namespace NETWORK
 	static Any NET_TO_OBJ(Any p0) { return invoke<Any>(0x27AA14D8, p0); } // 0x27AA14D8
 	static Any NET_TO_ENT(Any p0) { return invoke<Any>(0x5E149683, p0); } // 0x5E149683
 	static void NETWORK_GET_LOCAL_HANDLE(Any p0, Any p1) { invoke<Void>(0x08023B16, p0, p1); } // 0x08023B16
-	static void NETWORK_HANDLE_FROM_USER_ID(Any p0, Any p1, Any p2) { invoke<Void>(0x74C2C1B7, p0, p1, p2); } // 0x74C2C1B7
+	static void NETWORK_HANDLE_FROM_USER_ID(char* p0, int* p1, Any p2) { invoke<Void>(0x74C2C1B7, p0, p1, p2); } // 0x74C2C1B7
 	static void NETWORK_HANDLE_FROM_MEMBER_ID(Any p0, Any p1, Any p2) { invoke<Void>(0x9BFC9FE2, p0, p1, p2); } // 0x9BFC9FE2
 	static void NETWORK_HANDLE_FROM_PLAYER(Ped PedHandle, int* FreeMemPointer, int p2) { invoke<Void>(0xD3498917, PedHandle, FreeMemPointer, p2); } // 0xD3498917
 	static void NETWORK_HANDLE_FROM_FRIEND(Any p0, Any p1, Any p2) { invoke<Void>(0x3B0BB3A3, p0, p1, p2); } // 0x3B0BB3A3

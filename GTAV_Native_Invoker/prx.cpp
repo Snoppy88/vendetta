@@ -3,18 +3,10 @@
 #include "util.h"
 #include "Natives.h"
 #include <self.h>
-#include "online.h"
+#include "functions.h"
 
-bool FreezeSessionIntALot;
-bool FreezeSessionCUM;
-bool FreezeSessionMonkey;
-bool FreezeSessionMonster;
-bool FreezeSessionAbsolut;
 bool FreezeSessionJACK;
-bool FreezeSessionSYNCDATA;
-bool FreezeSessionSTAT;
-bool FreezeSessionWRITE;
-bool FreezeSessionSerializeData;
+bool FreezeSessionBoolean;
 
 int BlackColorR = 0;
 int BlackColorG = 0;
@@ -54,8 +46,6 @@ loop:
 	sleep(1000);
 	goto loop;
 }
-
-
 
 sys_ppu_thread_t id;
 sys_ppu_thread_t create_thread(void(*entry)(uint64_t), int priority, size_t stacksize, const char* threadname)
@@ -173,6 +163,23 @@ void addSubmenuOption(char* option, int newSubmenu, char* info = NULL)
 	}
 }
 
+unsigned char ReadByte(int Address)
+{
+	return *(unsigned char*)Address;
+}
+
+bool NETWORK_IS_GAME_AND_PLAYER_READY()
+{
+	if (0 == (int)ReadByte(0x1D65D91) && NETWORK::NETWORK_IS_GAME_IN_PROGRESS() == true)
+	{
+		return true;
+	}
+	else
+	{
+		return false;
+	}
+}
+
 void resetVars()
 {
 	if (submenu != SUBMENU_DEFAULT)
@@ -192,6 +199,7 @@ void resetVars()
 
 bool NeverWanted = 1;
 bool invincible = 1;
+bool FakeLeaveProt = 1;
 
 void FunctionLoop()
 {
@@ -248,15 +256,47 @@ void FunctionLoop()
 	{
 		PLAYER::SET_PLAYER_INVINCIBLE(playerPED, invincible);
 	}
-	Self::FunctionLoop();
+	if (FreezeSessionBoolean)
+	{
+		*(int*)0x0A8C328 = 0x4E800020;
+	}
+	else
+	{
+		*(int*)0x0A8C328 = 0x7C0802A6;
+	}
+	if (FreezeSessionJACK)
+	{
+		*(int*)0xA8B690 = 0x4E800020;
+	}
+	else
+	{
+		*(int*)0xA8B690 = 0x7C0802A6;
+	}
+	if (FakeLeaveProt)
+	{
+		if (NETWORK::NETWORK_IS_GAME_IN_PROGRESS() && NETWORK_IS_GAME_AND_PLAYER_READY() && !NETWORK::NETWORK_IS_IN_TRANSITION())
+		{
+			*(int*)0x9FBACC = 0x60000000;
+		}
+		else if (NETWORK::NETWORK_IS_GAME_IN_PROGRESS() && NETWORK_IS_GAME_AND_PLAYER_READY() == false)
+		{
+			*(int*)0x9FBACC = 0x2C030000;
+		}
+	}
+	else
+	{
+		*(int*)0x9FBACC = 0x2C030000;
+	}
 }
 
 int Hook()
 {
+	Write_Global(262250, 0x7FFFFFFF);//timeout
+	Write_Global(262222, 0x7FFFFFFF);//timeout
+	Write_Global(1325828, 0);//disable timeout (for being idle)
 	monitorButtons(); 
 	FunctionLoop();
 	optionCount = 0;
-
 	switch (submenu)
 	{
 		case SUBMENU_MAIN:
@@ -269,19 +309,9 @@ int Hook()
 		}break;
 #pragma region Session Freezes
 		case SUBMENU_FREEZES:
-			addTitle("Session Freezes");
-			addOption("Serialize Boolean");
-			//addBoolOption("Sync Alot", &FreezeV1, "");
-			//addBoolOption("Sync Data", &FreezeSessionCUM, "");
-			//addBoolOption("Serialize Sync Data", &FreezeSessionMonkey, "");
-			//addBoolOption("Sync Data Writer", &FreezeSessionMonster, "");
-			//addBoolOption("Broadcast Data", &FreezeSessionJACK, "");
-			//addBoolOption("Sync Data Write Bool", &FreezeSessionSYNCDATA, "");
-			//addBoolOption("Write Sync Data Bool", &FreezeSessionWRITE, "");
-			//addBoolOption("Write Sync Data Plus", &FreezeSessionSerializeData, "");
-			//addBoolOption("Write Sync Stat", &FreezeSessionSTAT, "");
-			//addBoolOption("Freeze Session V9", &FreezeSessionAbsolut, "SYNC NODE BASE");
-			//addBoolOption("Freeze Session V7", &FreezeSessionMETHOD, "METHOD");
+			Title("Session Freezes");
+			addBoolOption("Serialize Boolean", &FreezeSessionBoolean, "");
+			addBoolOption("Broadcast Data", &FreezeSessionJACK, "");
 			switch (getOption())
 			{
 			//case 1: CrashPlayerLamp; break;
@@ -291,26 +321,26 @@ int Hook()
 		case SUBMENU_SELF:
 		{
 			Title("Self Options");
-			BoolOption("Godmode", &invincible);
-			BoolOption("Semi Godmode", Self::semiInvincible);
-			BoolOption("No Cops", &NeverWanted);
-			BoolOption("Breath Underwater", Self::breathUnderwater);
-			BoolOption("Wipe Blood", Self::wipeBlood);
+			addBoolOption("Godmode", &invincible);
+			addBoolOption("Semi Godmode", &semiInvincible);
+			addBoolOption("No Cops", &NeverWanted);
+			addBoolOption("Breath Underwater", &breathUnderwater);
+			addBoolOption("Wipe Blood", &wipeBlood);
 			addOption("Max health");
 			addOption("Max Armour");
 			addOption("Suicide");
 			addOption("Penetrate Armour");
 			switch (getOption())
 			{
-			//case 1: Self::invincible = !Self::invincible; break;
-			case 1: Self::semiInvincible = !Self::semiInvincible; break;
-			case 2: Self::breathUnderwater = !Self::breathUnderwater; break;
-			case 3: Self::breathUnderwater = !Self::breathUnderwater; break;
-			case 4: Self::wipeBlood = !Self::wipeBlood; break;
-			case 5: Self::MaxHealth();
-			case 6: Self::MaxArmour();
-			case 7: Self::Suicide();
-			case 8: Self::PenetrateArmour();
+			//case 1: invincible = invincible; break;
+			case 2: SemiInvincible(); break;
+			//case 2: NeverWanted(); break;
+			case 4: BreathUnderwater(); break;
+			case 5: WipeBlood(); break;
+			case 6: MaxHealth(); break;
+			case 7: MaxArmour(); break;
+			case 8: Suicide(); break;
+			case 9: PenetrateArmour(); break;
 			}break;
 		}break;
 #pragma endregion
@@ -332,8 +362,7 @@ int Hook()
 	case SUBMENU_PLAYERLISTOptions:
 		Title(PLAYER::GET_PLAYER_NAME(selectedPlayer));
 		addSubmenuOption("Freeze Options", ClientFreezesSub);
-		//various player options here
-		//use PLAYER::GET_PLAYER_PED(selectedPlayer) to get the ped rather than player.
+		addBoolOption("Timeout", &ClientBlockSyncInt[selectedPlayer]);
 		break;
 #pragma endregion
 #pragma region Client Crash
@@ -476,11 +505,7 @@ void GameExitOnFreeze(uint64_t gamecrashexit)// first test.. this is working fla
 }
 #pragma endregion
 
-int write_process(void* destination, const void* source, size_t size)
-{
-	system_call_4(905, (uint64_t)sys_process_getpid(), (uint64_t)destination, size, (uint64_t)source);
-	return_to_user_prog(int);
-}
+#define NOP (0x60000000)
 
 void Thread(uint64_t nothing)
 {
@@ -492,6 +517,42 @@ void Thread(uint64_t nothing)
 	write_process((void*)0x1316254, EUScriptBypass, 28);
 	sleep(30000);
 	g_Natives = (Native_s**)FindNativeTableAddress();
+	eventFunction_special_Hook_setup();
+	setuptriggerScriptEventHook();//this is actually stat get bool fix
+	setup_SCRIPT_WORLD_STATE_EVENT_local();
+	setupFreezeFix();
+	setup_unk_0x5ECF955D_hook();
+	*(volatile unsigned int*)(0x18AD2F4) = (int)eventHandlerDetour;// I don't remmeber why this is here
+	setupScriptCountFreezeHook();//needed to keep here for anti-freeze
+	setup_networkEventHandlerForStuffLikeKick__hook();
+	eventHandlerDetourStart();
+	joinsessionacceptfix();
+	*changeModelPlayerId_ptr = -1;
+	*GAME_AWARD_CHECK_BOOL = true;
+	*ENTITY_BLOCKER_BOOL = true;
+	*changeModelBoolValue_ptr = true;
+	*shouldSpawnPeds = true;
+	setupSub133D6EC();
+	*(volatile unsigned int*)0x424970 = 0x48059631;//GET_PLAYER_INVINCIBLE other player check fix
+	*(volatile int*)0x09B3AF8 = NOP;//.sabotage's
+	*(volatile int*)0x0AA00C4 = 0x48000110;//.http://www.nextgenupdate.com/forums/grand-theft-auto-5/934185-gta-v-1-27-ps3-patch-information-downloads-etc-3.html#post7126812
+	*(volatile int*)0x0AAB3E0 = NOP;//.post
+	*(volatile unsigned int*)0x1358F08 = NOP;//relax hash patch
+	*(volatile unsigned int*)0x1358EF8 = NOP;//kick hash patch
+	*(volatile unsigned int*)0x1358EE8 = NOP;//explode patch  
+	*(volatile unsigned int*)0x3B07B4 = NOP;//DELETE_ENTITY fix delete entity fix for script
+
+	*(int*)0xA5672C = NOP; //Force SH
+	*(int*)0x010CC8C = 0x4E800020; //fixed the invite thingy
+	*(int*)0x009FBA00 = NOP; //FREEZE_V3_FIX
+	*(int*)0x009FBBC8 = NOP; //PLAYER_V3_FIX_1
+	*(int*)0x009FBBCC = NOP; //PLAYER_V3_FIX_2
+
+	////start weather patch SET_WEATHER_TYPE_NOW_PERSIST
+	*(volatile unsigned int*)0x10953F8 = NOP;
+	*(volatile unsigned int*)0x10953A4 = NOP;
+	*(volatile unsigned int*)0x3D3EB0 = NOP;
+
 	PatchInJump(0x3E3A20, (int)Hook, false);
 	sys_ppu_thread_exit(nothing);
 }

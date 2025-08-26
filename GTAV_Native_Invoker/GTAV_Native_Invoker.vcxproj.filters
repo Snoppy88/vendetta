@@ -44,7 +44,7 @@
     <ClInclude Include="self.h">
       <Filter>main\util\functions</Filter>
     </ClInclude>
-    <ClInclude Include="online.h">
+    <ClInclude Include="functions.h">
       <Filter>main\util\functions</Filter>
     </ClInclude>
   </ItemGroup>

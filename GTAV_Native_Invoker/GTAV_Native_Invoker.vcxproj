@@ -62,7 +62,7 @@
     <ClInclude Include="Enums.h" />
     <ClInclude Include="nativeCaller.h" />
     <ClInclude Include="Natives.h" />
-    <ClInclude Include="online.h" />
+    <ClInclude Include="functions.h" />
     <ClInclude Include="self.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="types.h" />
