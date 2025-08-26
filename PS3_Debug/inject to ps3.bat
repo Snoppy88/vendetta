@@ -1,0 +1,12 @@
+@echo off
+
+echo user anonymous> ftpcmd.dat
+echo anonymous>> ftpcmd.dat
+echo bin>> ftpcmd.dat
+echo cd /dev_hdd0/tmp/>> ftpcmd.dat
+echo put Lexicon.sprx >> ftpcmd.dat
+echo quit>> ftpcmd.dat
+ftp -n -s:ftpcmd.dat 192.168.137.66
+del ftpcmd.dat
+
+PAUSE

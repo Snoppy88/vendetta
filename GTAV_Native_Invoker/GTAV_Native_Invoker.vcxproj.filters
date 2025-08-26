@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="main">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hpp</Extensions>
+    </Filter>
+    <Filter Include="main\util">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cxx;cc;s;asm</Extensions>
+    </Filter>
+    <Filter Include="main\util\natives">
+      <UniqueIdentifier>{5a180cff-77cd-48ce-9405-97497ac195ec}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\util\misc">
+      <UniqueIdentifier>{9cc3efd6-9fb2-4fc5-9153-fff282e015d9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\util\functions">
+      <UniqueIdentifier>{9dcf526e-87db-4cdd-9bf6-2a5e341eaa28}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Natives.h">
+      <Filter>main\util\natives</Filter>
+    </ClInclude>
+    <ClInclude Include="nativeCaller.h">
+      <Filter>main\util\natives</Filter>
+    </ClInclude>
+    <ClInclude Include="Enums.h">
+      <Filter>main\util\misc</Filter>
+    </ClInclude>
+    <ClInclude Include="stdafx.h">
+      <Filter>main\util\misc</Filter>
+    </ClInclude>
+    <ClInclude Include="types.h">
+      <Filter>main\util\misc</Filter>
+    </ClInclude>
+    <ClInclude Include="util.h">
+      <Filter>main\util\misc</Filter>
+    </ClInclude>
+    <ClInclude Include="defines.h">
+      <Filter>main\util\functions</Filter>
+    </ClInclude>
+    <ClInclude Include="self.h">
+      <Filter>main\util\functions</Filter>
+    </ClInclude>
+    <ClInclude Include="online.h">
+      <Filter>main\util\functions</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="printf.cpp">
+      <Filter>main\util\misc</Filter>
+    </ClCompile>
+    <ClCompile Include="stdafx.cpp">
+      <Filter>main\util\misc</Filter>
+    </ClCompile>
+    <ClCompile Include="prx.cpp" />
+  </ItemGroup>
+</Project>
